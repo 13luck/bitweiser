@@ -1,6 +1,6 @@
 {
   "name": "bitweiser",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Expressive API for bitmasks in TypeScript",
   "homepage": "https://github.com/13luck/bitweiser#readme",
   "keywords": ["bitwise", "bitmask", "binary", "bitset", "flags"],
