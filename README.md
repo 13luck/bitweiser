@@ -2,7 +2,7 @@
 
 Stop struggling with messy bitwise operators. bitweiser provides a clear, expressive API for bitmasks in TypeScript, turning complex numeric manipulations into readable, declarative code using intuitive methods.
 
-☝️ Please note that this solution is designed to work exclusively with **32-bit** integers for better usability and simplicity.
+☝️ bitweiser works with **32-bit** integers. Signed and unsigned inputs with the same low 32 bits are equivalent. Mask operations and `Bits.value` return unsigned values from `0` to `4294967295` (for example, `Bits.from(-1).value` is `0xffffffff`).
 
 
 ## Features
@@ -84,12 +84,12 @@ Flips the state of a specific bit (if it's on, it turns off; if off, it turns on
 - **Fluent**: `bits.toggle(bit)` returns a new `Bits` instance with the bit flipped.
 
 ### `check`
-Verifies if a specific bit is set in the state.
+Checks whether **any** bit in the mask is set. An empty mask never matches.
 - **Functional**: `check(bit)(state)` returns `true` if the bit is set, `false` otherwise.
 - **Fluent**: `bits.has(bit)` returns `true` if the bit is set, `false` otherwise.
 
 ### `contains`
-Verifies if all bits in a mask are set in the state.
+Checks whether **all** bits in the mask are set. An empty mask always matches.
 - **Functional**: `contains(mask)(state)` returns `true` if all bits in `mask` are set, `false` otherwise.
 - **Fluent**: `bits.all(mask)` returns `true` if all bits in `mask` are set, `false` otherwise.
 

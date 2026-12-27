@@ -112,6 +112,38 @@ describe('bitweiser', () => {
     expect(Bits.from(a | b | c | d).countActiveBits()).toBe(4)
   })
 
+  test.each([
+    [0x80000000, 1],
+    [0x80000001, 2],
+    [0xffffffff, 32],
+    [-1, 32],
+  ])('counts every set bit in %i', (value, expected) => {
+    expect(countActiveBits(value)).toBe(expected)
+    expect(Bits.from(value).countActiveBits()).toBe(expected)
+  })
+
+  test('contains compares signed and unsigned masks by their bits', () => {
+    expect(contains(0x80000000)(1 << 31)).toBe(true)
+    expect(contains(1 << 31)(0x80000000)).toBe(true)
+    expect(Bits.from(-1).all(0xffffffff)).toBe(true)
+    expect(contains(0x80000001)(0x80000000)).toBe(false)
+  })
+
+  test('mask operations return unsigned 32-bit values', () => {
+    expect(on(1 << 31)(0)).toBe(0x80000000)
+    expect(off(1)(-1)).toBe(0xfffffffe)
+    expect(toggle(1)(0x80000000)).toBe(0x80000001)
+    expect(invert(0)).toBe(0xffffffff)
+  })
+
+  test('Bits normalizes signed input without mutating the original instance', () => {
+    const original = new Bits(1 << 31)
+    const updated = original.on(1)
+
+    expect(original.value).toBe(0x80000000)
+    expect(updated.value).toBe(0x80000001)
+  })
+
   test('toBinary', () => {
     expect(Bits.from(a | 0 | 0 | 0).toBinary()).toBe('00000000000000000000000000000001')
     expect(Bits.from(a | b | 0 | 0).toBinary()).toBe('00000000000000000000000000000011')
